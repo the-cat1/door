@@ -29,4 +29,5 @@ kernel/kernel
 
 # No ignore
 !.gitignore
+!.github
 !.clang-format

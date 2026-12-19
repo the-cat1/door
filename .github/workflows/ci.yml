@@ -2,16 +2,15 @@
 #
 # SPDX-License-Identifier: MIT
 
-name: C/C++ & ASM CI
+name: CI
 
 on:
   push:
-    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
 
 jobs:
   build:
+    name: make all & clean
     runs-on: ubuntu-latest
 
     steps:
@@ -34,4 +33,7 @@ jobs:
           i686-elf-gcc --version
 
       - name: Build
-        run: make
+        run: make all
+
+      - name: Clean
+        run: make clean
