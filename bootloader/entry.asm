@@ -2,6 +2,7 @@
 ;
 ; SPDX-License-Identifier: MIT
 
+STACK_TOP equ 0x7c00
 
 global _start
 extern main, __bss_start, __bss_end
@@ -19,7 +20,7 @@ _start:
     mov ss, ax
     mov ds, ax
     mov es, ax
-    mov sp, 0x8000
+    mov sp, STACK_TOP
 
     ; Open A20 gate
     in al, 0x92
@@ -49,7 +50,7 @@ clear_pipe:
     mov ds, ax
 
     ; Set up 32-bits stack.
-    mov esp, 0x8000
+    mov esp, STACK_TOP
     mov ebp, esp
 
     ; Zero BSS.
