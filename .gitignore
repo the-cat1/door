@@ -2,6 +2,9 @@
 #
 # SPDX-License-Identifier: MIT
 
+
+# 忽略的文件 / 文件夹
+
 # IDE / EDITOR
 .vscode
 *.code-workspace
@@ -23,9 +26,6 @@ kernel/kernel
 .*
 *~
 \#*\#
-
-# Special files
-*.gitignore.*
 
 # No ignore
 !.gitignore
